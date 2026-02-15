@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NameCheck — Style Guide Compliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F8F7F4;
+  --bg-warm: #F2F0EB;
+  --white: #FFFFFF;
+  --text: #1A1A2E;
+  --text-2: #3D3D56;
+  --muted: #8888A0;
+  --light: #C8C8D4;
+  --border: #E4E3DE;
+  --border-2: #D4D3CE;
+  --accent: #D4870E;
+  --accent-light: #FDF4E7;
+  --accent-2: #B8740A;
+  --pass: #1B8F5E;
+  --pass-light: #E8F6EF;
+  --fail: #C0392B;
+  --fail-light: #FCECEA;
+  --purple: #6C5CE7;
+  --purple-light: #F0EDFD;
+  --r: 12px;
+  --shadow: 0 1px 3px rgba(26,26,46,0.06), 0 4px 12px rgba(26,26,46,0.04);
+  --shadow-lg: 0 4px 16px rgba(26,26,46,0.08), 0 12px 40px rgba(26,26,46,0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── SUBTLE PATTERN ───────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(26,26,46,0.03) 1px, transparent 0);
+  background-size: 32px 32px;
+}
+
+/* ── LAYOUT ───────────────────────────────────── */
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 1120px; margin: 0 auto; padding: 0 32px 120px;
+}
+
+/* ── NAV ──────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(248,247,244,0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1120px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; height: 60px;
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; color: var(--text); letter-spacing: -0.5px;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-dot {
+  width: 10px; height: 10px; background: var(--accent);
+  border-radius: 50%; flex-shrink: 0;
+}
+.nav-right {
+  margin-left: auto; display: flex; align-items: center; gap: 16px;
+}
+.nav-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+  color: var(--accent); background: var(--accent-light);
+  padding: 4px 12px; border-radius: 6px;
+  border: 1px solid rgba(212,135,14,0.15);
+  letter-spacing: 0.5px;
+}
+
+/* ── HERO ─────────────────────────────────────── */
+.hero { padding: 80px 0 56px; text-align: center; }
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+  color: var(--accent); letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(42px, 5.5vw, 64px);
+  font-weight: 400; line-height: 1.1; letter-spacing: -1.5px;
+  color: var(--text); margin-bottom: 18px;
+}
+.hero-title em {
+  font-style: italic; color: var(--accent);
+}
+.hero-sub {
+  font-size: 17px; color: var(--muted); max-width: 540px; margin: 0 auto;
+  font-weight: 400; line-height: 1.7;
+}
+
+/* ── MAIN CARD ────────────────────────────────── */
+.main-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+}
+.card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+  color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase;
+}
+.card-body { padding: 28px; }
+
+/* ── MODE TOGGLE ──────────────────────────────── */
+.mode-toggle {
+  display: flex; gap: 2px;
+  background: var(--bg-warm); border-radius: 8px; padding: 3px;
+}
+.mode-btn {
+  padding: 7px 18px; border-radius: 6px; border: none; cursor: pointer;
+  font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 500;
+  color: var(--muted); background: transparent; transition: all 0.2s;
+}
+.mode-btn:hover { color: var(--text); }
+.mode-btn.active {
+  background: var(--white); color: var(--text);
+  box-shadow: 0 1px 4px rgba(26,26,46,0.1);
+}
+.mode-hint {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  color: var(--light); margin-left: 6px;
+}
+
+/* ── INPUT TABS ───────────────────────────────── */
+.input-tabs {
+  display: flex; gap: 0; margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.input-tab {
+  padding: 10px 20px; border: none; cursor: pointer;
+  font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500;
+  color: var(--muted); background: transparent;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s; margin-bottom: -1px;
+}
+.input-tab:hover { color: var(--text); }
+.input-tab.active {
+  color: var(--accent); border-bottom-color: var(--accent);
+}
+
+/* ── DROP ZONE ────────────────────────────────── */
+.drop-zone {
+  border: 2px dashed var(--border-2); border-radius: 10px;
+  padding: 48px 24px; text-align: center; cursor: pointer;
+  transition: all 0.3s; position: relative;
+  background: var(--bg);
+}
+.drop-zone:hover, .drop-zone.over {
+  border-color: var(--accent); background: var(--accent-light);
+}
+.drop-icon { font-size: 36px; margin-bottom: 12px; }
+.drop-main { font-size: 15px; color: var(--text-2); }
+.drop-main strong { color: var(--accent); font-weight: 600; }
+.drop-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--light); margin-top: 8px;
+}
+.drop-zone input[type="file"] { display: none; }
+
+.file-chip {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--accent-light); border: 1px solid rgba(212,135,14,0.2);
+  border-radius: 8px; padding: 12px 18px; font-size: 14px;
+}
+.chip-icon { font-size: 20px; }
+.chip-name { color: var(--accent-2); font-weight: 600; }
+.chip-size {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--muted);
+}
+.chip-remove {
+  background: none; border: none; color: var(--muted); cursor: pointer;
+  font-size: 20px; line-height: 1; padding: 0 0 0 4px;
+  transition: color 0.2s;
+}
+.chip-remove:hover { color: var(--fail); }
+
+/* ── TEXT INPUT ────────────────────────────────── */
+.text-area {
+  width: 100%; min-height: 160px; resize: vertical;
+  background: var(--bg); border: 1px solid var(--border-2); border-radius: 10px;
+  padding: 16px; color: var(--text);
+  font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 2;
+  outline: none; transition: border-color 0.2s;
+}
+.text-area:focus { border-color: var(--accent); }
+.text-area::placeholder { color: var(--light); }
+
+/* ── FOOTER ───────────────────────────────────── */
+.card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 28px; border-top: 1px solid var(--border);
+  gap: 16px;
+}
+.foot-status { font-size: 14px; color: var(--muted); flex: 1; }
+
+.btn-run {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 10px; cursor: pointer;
+  font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600;
+  padding: 12px 32px; transition: all 0.25s; letter-spacing: 0.3px;
+}
+.btn-run:hover:not(:disabled) {
+  background: var(--accent-2);
+  box-shadow: 0 4px 20px rgba(212,135,14,0.3);
+  transform: translateY(-1px);
+}
+.btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-run .arrow { transition: transform 0.3s; }
+.btn-run:hover .arrow { transform: translateX(3px); }
+
+/* ── LOADING OVERLAY ──────────────────────────── */
+.loading-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(248,247,244,0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  justify-content: center; align-items: center;
+  flex-direction: column;
+}
+.loading-overlay.show { display: flex; }
+
+.loader-card {
+  background: var(--white); border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 48px 56px; text-align: center;
+  min-width: 400px; max-width: 480px;
+  animation: loaderIn 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes loaderIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.loader-spinner {
+  width: 52px; height: 52px; margin: 0 auto 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; color: var(--text); margin-bottom: 8px;
+}
+.loader-step {
+  font-size: 14px; color: var(--muted); margin-bottom: 28px;
+  min-height: 22px;
+}
+
+.loader-steps {
+  display: flex; flex-direction: column; gap: 0; text-align: left;
+}
+.loader-step-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0;
+  font-size: 13px; color: var(--light);
+  transition: all 0.3s;
+  border-bottom: 1px solid var(--border);
+}
+.loader-step-item:last-child { border-bottom: none; }
+.loader-step-item.active { color: var(--accent); font-weight: 500; }
+.loader-step-item.done { color: var(--pass); }
+
+.step-icon {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0;
+  border: 2px solid var(--border);
+  color: var(--light);
+  transition: all 0.3s;
+}
+.loader-step-item.active .step-icon {
+  border-color: var(--accent); color: var(--accent);
+  animation: pulse 1.5s ease infinite;
+}
+.loader-step-item.done .step-icon {
+  border-color: var(--pass); background: var(--pass); color: #fff;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212,135,14,0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(212,135,14,0); }
+}
+
+.loader-bar-wrap {
+  margin-top: 24px; background: var(--bg-warm);
+  border-radius: 4px; height: 4px; overflow: hidden;
+}
+.loader-bar {
+  height: 100%; background: var(--accent);
+  border-radius: 4px; width: 0%;
+  transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ── ERROR ────────────────────────────────────── */
+.error-bar {
+  display: none;
+  background: var(--fail-light); border: 1px solid rgba(192,57,43,0.2);
+  border-radius: var(--r); padding: 16px 20px;
+  color: var(--fail); font-size: 14px; margin-bottom: 28px;
+  line-height: 1.6;
+}
+.error-bar.show { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESULTS ──────────────────────────────────── */
+#results { display: none; }
+#results.show { display: block; animation: riseUp 0.6s cubic-bezier(0.16,1,0.3,1); }
+@keyframes riseUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SUMMARY STRIP ────────────────────────────── */
+.summary-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  margin-bottom: 28px;
+}
+@media (max-width: 700px) { .summary-strip { grid-template-columns: repeat(2, 1fr); } }
+
+.stat-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 24px 20px; text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px; line-height: 1;
+}
+.stat-label {
+  font-size: 12px; font-weight: 500; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1px; margin-top: 8px;
+}
+.stat-accent .stat-num { color: var(--accent); }
+.stat-pass   .stat-num { color: var(--pass); }
+.stat-fail   .stat-num { color: var(--fail); }
+.stat-neutral .stat-num { color: var(--text); }
+
+/* ── METER CARD ───────────────────────────────── */
+.meter-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow);
+  padding: 28px; margin-bottom: 28px;
+  display: flex; align-items: center; gap: 36px; flex-wrap: wrap;
+}
+.meter-wrap { position: relative; flex-shrink: 0; }
+.meter-text {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  text-align: center;
+}
+.meter-pct {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px; line-height: 1;
+}
+.meter-sub {
+  font-size: 11px; font-weight: 500; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1px; margin-top: 3px;
+}
+.method-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; min-width: 200px; }
+@media (max-width: 700px) { .method-grid { grid-template-columns: repeat(2, 1fr); } }
+.method-item {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px 12px; text-align: center;
+}
+.method-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+}
+.method-lbl {
+  font-size: 10px; font-weight: 500; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px;
+}
+.m-regex .method-val { color: #E67E22; }
+.m-ai    .method-val { color: var(--purple); }
+.m-both  .method-val { color: var(--fail); }
+.m-pass  .method-val { color: var(--pass); }
+
+/* ── RESULTS TABLE ────────────────────────────── */
+.results-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow);
+  overflow: hidden; margin-bottom: 28px;
+}
+.results-card-head {
+  padding: 18px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.results-card-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500; color: var(--muted);
+  letter-spacing: 1.5px; text-transform: uppercase;
+}
+.table-scroll { overflow-x: auto; }
+
+table.ct { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.ct thead tr { background: var(--bg); }
+table.ct th {
+  padding: 12px 16px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+  color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase;
+  text-align: left; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+table.ct td {
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.ct tr:last-child td { border-bottom: none; }
+table.ct tbody tr { transition: background 0.15s; }
+table.ct tbody tr:hover { background: rgba(212,135,14,0.03); }
+
+.col-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--light);
+}
+.col-orig {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--muted);
+}
+.col-fix {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+.col-fix.changed { color: var(--accent-2); font-weight: 500; }
+.col-fix.same { color: var(--light); }
+.viol-text { font-size: 12px; color: var(--muted); line-height: 1.6; max-width: 280px; }
+
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 6px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+  text-transform: uppercase; font-family: 'JetBrains Mono', monospace;
+}
+.b-pass { background: var(--pass-light); color: var(--pass); }
+.b-fail { background: var(--fail-light); color: var(--fail); }
+.b-muted { background: var(--bg-warm); color: var(--muted); }
+.b-regex { color: #E67E22; background: #FEF3E2; }
+.b-ai { color: var(--purple); background: var(--purple-light); }
+.b-both { color: var(--fail); background: var(--fail-light); }
+
+/* ── DOWNLOAD BAR ─────────────────────────────── */
+.download-bar {
+  background: var(--pass-light); border: 1px solid rgba(27,143,94,0.2);
+  border-radius: var(--r); padding: 16px 20px; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--pass);
+}
+.download-bar strong { font-weight: 600; }
+.dl-btn {
+  margin-left: auto; background: none;
+  border: 1px solid rgba(27,143,94,0.3); border-radius: 6px;
+  padding: 6px 14px; color: var(--pass); cursor: pointer;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  transition: all 0.2s;
+}
+.dl-btn:hover { background: var(--pass); color: #fff; }
+
+/* ── FOOTER ───────────────────────────────────── */
+.page-footer {
+  text-align: center; padding: 40px 0 0;
+  font-size: 13px; color: var(--light);
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+}
+.page-footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-dot"></div>
+      NameCheck
+    </div>
+    <div class="nav-right">
+      <div class="nav-tag">n8n HACKATHON</div>
+    </div>
+  </div>
+</nav>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loader-card">
+    <div class="loader-spinner"></div>
+    <div class="loader-title">Checking compliance…</div>
+    <div class="loader-step" id="loaderStepText">Preparing your data</div>
+    <div class="loader-steps" id="loaderSteps">
+      <div class="loader-step-item" data-step="0">
+        <div class="step-icon">1</div>
+        <span>Uploading file</span>
+      </div>
+      <div class="loader-step-item" data-step="1">
+        <div class="step-icon">2</div>
+        <span>Extracting & detecting columns</span>
+      </div>
+      <div class="loader-step-item" data-step="2">
+        <div class="step-icon">3</div>
+        <span>Running regex compliance rules</span>
+      </div>
+      <div class="loader-step-item" data-step="3" id="stepAI">
+        <div class="step-icon">4</div>
+        <span>AI consistency analysis</span>
+      </div>
+      <div class="loader-step-item" data-step="4">
+        <div class="step-icon">5</div>
+        <span>Generating report</span>
+      </div>
+    </div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="loaderBar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Automated Compliance</div>
+    <h1 class="hero-title">Enforce your <em>naming standards</em>,<br>automatically.</h1>
+    <p class="hero-sub">Upload a spreadsheet of company names. Our hybrid regex + AI pipeline catches formatting errors, missing suffixes, informal names, and inconsistencies — in seconds.</p>
+  </div>
+
+  <!-- MAIN INPUT CARD -->
+  <div class="main-card">
+    <div class="card-head">
+      <span class="card-label">Input</span>
+      <div class="mode-toggle">
+        <button class="mode-btn active" data-mode="quick" onclick="setMode('quick')">
+          Quick <span class="mode-hint">regex only</span>
+        </button>
+        <button class="mode-btn" data-mode="deep" onclick="setMode('deep')">
+          Deep <span class="mode-hint">regex + AI</span>
+        </button>
+      </div>
+    </div>
+    <div class="card-body">
+      <!-- Tabs -->
+      <div class="input-tabs">
+        <button class="input-tab active" data-tab="file" onclick="switchTab('file')">Upload File</button>
+        <button class="input-tab" data-tab="text" onclick="switchTab('text')">Paste Names</button>
+      </div>
+
+      <!-- File upload -->
+      <div id="tab-file">
+        <div class="drop-zone" id="dropZone"
+          onclick="document.getElementById('fileInput').click()"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event)">
+          <div id="dropContent">
+            <div class="drop-icon">📄</div>
+            <div class="drop-main">Drop your file here or <strong>click to browse</strong></div>
+            <div class="drop-sub">CSV &middot; XLSX supported</div>
+          </div>
+          <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" />
+        </div>
+      </div>
+
+      <!-- Text input -->
+      <div id="tab-text" style="display:none;">
+        <textarea class="text-area" id="textInput"
+          placeholder="One company name per line&#10;&#10;Google&#10;Amazon.com Inc&#10;MICROSOFT CORPORATION&#10;Apple Inc.&#10;meta platforms"></textarea>
+      </div>
+    </div>
+    <div class="card-foot">
+      <span class="foot-status" id="statusText">Ready</span>
+      <button class="btn-run" id="submitBtn" onclick="runCheck()">
+        <span class="btn-label">Run Compliance Check</span>
+        <span class="arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-bar" id="errorBar"></div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div id="downloadBarWrap"></div>
+    <div class="summary-strip" id="summaryStrip"></div>
+    <div class="meter-card" id="meterCard"></div>
+    <div class="results-card">
+      <div class="results-card-head">
+        <span class="results-card-title">Detailed Results</span>
+        <span class="results-card-title" id="resultCount"></span>
+      </div>
+      <div class="table-scroll">
+        <table class="ct">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Original Name</th>
+              <th>Corrected Name</th>
+              <th>Status</th>
+              <th>Violations</th>
+              <th>Confidence</th>
+              <th>Method</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="page-footer">
+      Built with <a href="https://n8n.io" target="_blank">n8n</a> &middot; Hybrid Regex + AI Architecture &middot; n8n Hackathon 2025
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ─────────────────────────────────────────────────
+   CONFIGURATION — SET YOUR WEBHOOK URL HERE
+   ───────────────────────────────────────────────── */
+const WEBHOOK_URL = 'https://hardcoders.app.n8n.cloud/webhook/style-guide-check';
+/* ───────────────────────────────────────────────── */
+
+let selectedFile = null;
+let activeTab = 'file';
+let mode = 'quick';
+let lastXlsxBlob = null;
+
+/* ── MODE ─────────────────────────────────────── */
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.mode-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === m));
+  // Show/hide AI step in loader
+  const aiStep = document.getElementById('stepAI');
+  if (m === 'quick') {
+    aiStep.style.display = 'none';
+  } else {
+    aiStep.style.display = 'flex';
+  }
+}
+
+/* ── TABS ─────────────────────────────────────── */
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.input-tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.tab === tab));
+  document.getElementById('tab-file').style.display = tab === 'file' ? 'block' : 'none';
+  document.getElementById('tab-text').style.display = tab === 'text' ? 'block' : 'none';
+}
+
+/* ── DRAG & DROP ──────────────────────────────── */
+function handleDragOver(e) { e.preventDefault(); document.getElementById('dropZone').classList.add('over'); }
+function handleDragLeave() { document.getElementById('dropZone').classList.remove('over'); }
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.remove('over');
+  if (e.dataTransfer.files.length) processFile(e.dataTransfer.files[0]);
+}
+document.getElementById('fileInput').addEventListener('change', e => {
+  if (e.target.files.length) processFile(e.target.files[0]);
+});
+
+function processFile(file) {
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (!['csv', 'xlsx', 'xls'].includes(ext)) {
+    showError('Unsupported file type. Please upload CSV or XLSX.');
+    return;
+  }
+  selectedFile = file;
+  const kb = (file.size / 1024).toFixed(1);
+  document.getElementById('dropContent').innerHTML = `
+    <div class="file-chip">
+      <span class="chip-icon">📄</span>
+      <span class="chip-name">${esc(file.name)}</span>
+      <span class="chip-size">${kb} KB</span>
+      <button class="chip-remove" onclick="event.stopPropagation(); removeFile()">×</button>
+    </div>`;
+  setStatus(`Loaded: ${file.name}`);
+}
+
+function removeFile() {
+  selectedFile = null;
+  document.getElementById('fileInput').value = '';
+  document.getElementById('dropContent').innerHTML = `
+    <div class="drop-icon">📄</div>
+    <div class="drop-main">Drop your file here or <strong>click to browse</strong></div>
+    <div class="drop-sub">CSV &middot; XLSX supported</div>`;
+  setStatus('Ready');
+}
+
+/* ── UI HELPERS ───────────────────────────────── */
+function setStatus(msg) { document.getElementById('statusText').textContent = msg; }
+
+function showError(msg) {
+  const bar = document.getElementById('errorBar');
+  bar.innerHTML = '⚠️ ' + esc(msg);
+  bar.classList.add('show');
+  setTimeout(() => bar.classList.remove('show'), 12000);
+}
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ── LOADING ──────────────────────────────────── */
+let loadingInterval = null;
+
+function showLoading() {
+  const overlay = document.getElementById('loadingOverlay');
+  overlay.classList.add('show');
+  setMode(mode); // ensure AI step visibility
+
+  const steps = overlay.querySelectorAll('.loader-step-item');
+  const visibleSteps = [...steps].filter(s => s.style.display !== 'none');
+  const totalSteps = visibleSteps.length;
+  let current = 0;
+
+  // Timing: simulate progress based on expected duration
+  const stepDurations = mode === 'deep'
+    ? [800, 1500, 2500, 8000, 2000]   // deep mode takes longer on AI step
+    : [800, 1500, 2500, 0, 2000];      // quick mode skips AI
+
+  function advanceStep() {
+    visibleSteps.forEach((s, i) => {
+      s.classList.remove('active', 'done');
+      if (i < current) s.classList.add('done');
+      if (i === current) s.classList.add('active');
+    });
+
+    const pct = Math.min(((current + 1) / totalSteps) * 90, 90);
+    document.getElementById('loaderBar').style.width = pct + '%';
+    document.getElementById('loaderStepText').textContent =
+      visibleSteps[current]?.querySelector('span')?.textContent || 'Processing…';
+
+    current++;
+    if (current < totalSteps) {
+      const stepIdx = [...steps].indexOf(visibleSteps[current - 1]);
+      const dur = stepDurations[stepIdx] || 2000;
+      loadingInterval = setTimeout(advanceStep, dur);
+    }
+  }
+
+  advanceStep();
+}
+
+function hideLoading(success) {
+  if (loadingInterval) clearTimeout(loadingInterval);
+
+  // Complete the progress bar
+  document.getElementById('loaderBar').style.width = '100%';
+  const steps = document.getElementById('loadingOverlay').querySelectorAll('.loader-step-item');
+  steps.forEach(s => { s.classList.remove('active'); s.classList.add('done'); });
+  document.getElementById('loaderStepText').textContent = success ? 'Complete!' : 'Error';
+
+  setTimeout(() => {
+    document.getElementById('loadingOverlay').classList.remove('show');
+    document.getElementById('loaderBar').style.width = '0%';
+    steps.forEach(s => s.classList.remove('active', 'done'));
+  }, success ? 600 : 300);
+}
+
+/* ── XLSX RESPONSE PARSING ────────────────────── */
+function parseXlsxBlob(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const data = new Uint8Array(e.target.result);
+        const wb = XLSX.read(data, { type: 'array' });
+        const sheet = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+        resolve(rows);
+      } catch (err) {
+        reject(err);
+      }
+    };
+    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.readAsArrayBuffer(blob);
+  });
+}
+
+/* ── BLOB DOWNLOAD ────────────────────────────── */
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+// >>> Insert below the downloadBlob() helper
+async function generateCorrectedFromCompliance(blob) {
+  // Remove columns whose header starts with '_' (underscore)
+  try {
+    const arrayBuffer = await blob.arrayBuffer();
+    const wb = XLSX.read(arrayBuffer, { type: 'array' });
+    if (!wb.SheetNames || wb.SheetNames.length === 0) return;
+
+    const sheetName = wb.SheetNames[0];
+    const ws = wb.Sheets[sheetName];
+
+    // Read sheet as array-of-arrays (preserve header row exactly)
+    const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+    if (!aoa || aoa.length === 0) return;
+
+    // Determine which columns to keep: headers that do NOT start with '_'
+    const header = aoa[0].map(h => String(h || ''));
+    const keepIndices = header
+      .map((h, i) => (h.trim().startsWith('_') ? -1 : i))
+      .filter(i => i >= 0);
+
+    // If nothing to strip, skip generating corrected file
+    if (keepIndices.length === header.length) {
+      // no underscore-prefixed columns found
+      return;
+    }
+
+    // Build new AOA with only kept columns (preserve all rows)
+    const newAoa = aoa.map(row => keepIndices.map(i => (i < row.length ? row[i] : '')));
+
+    // Create new sheet & workbook
+    const newWs = XLSX.utils.aoa_to_sheet(newAoa);
+    const newWb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(newWb, newWs, sheetName || 'Corrected');
+
+    // Write workbook to ArrayBuffer and download
+    const outArray = XLSX.write(newWb, { bookType: 'xlsx', type: 'array' });
+    const correctedBlob = new Blob([outArray], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    });
+
+    downloadBlob(correctedBlob, 'corrected_data.xlsx');
+  } catch (err) {
+    // non-fatal — log and continue
+    console.warn('generateCorrectedFromCompliance error:', err);
+  }
+}
+
+function reDownload() {
+  if (lastXlsxBlob) downloadBlob(lastXlsxBlob, 'compliance_report.xlsx');
+}
+
+/* ── MAIN SUBMIT ──────────────────────────────── */
+async function runCheck() {
+  if (WEBHOOK_URL.includes('your-n8n-instance')) {
+    showError('Please set your webhook URL in the WEBHOOK_URL constant at the top of the script.');
+    return;
+  }
+
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('errorBar').classList.remove('show');
+
+  const url = WEBHOOK_URL + '?mode=' + mode;
+
+  showLoading();
+  document.getElementById('submitBtn').disabled = true;
+
+  try {
+    let response;
+
+    if (activeTab === 'file' && selectedFile) {
+      const formData = new FormData();
+      formData.append('data0', selectedFile, selectedFile.name);
+      response = await fetch(url, { method: 'POST', body: formData });
+
+    } else if (activeTab === 'text') {
+      const text = document.getElementById('textInput').value.trim();
+      if (!text) { throw new Error('Please enter at least one company name.'); }
+      // Build CSV from text lines
+      const lines = text.split('\n').filter(l => l.trim());
+      const csvContent = 'Company Name\n' + lines.map(l => `"${l.trim().replace(/"/g, '""')}"`).join('\n');
+      const csvBlob = new Blob([csvContent], { type: 'text/csv' });
+      const formData = new FormData();
+      formData.append('data0', csvBlob, 'names.csv');
+      response = await fetch(url, { method: 'POST', body: formData });
+
+    } else {
+      throw new Error('Please upload a file or switch to the Paste Names tab.');
+    }
+
+    if (!response.ok) {
+      const errText = await response.text().catch(() => response.statusText);
+      throw new Error(`Server error (${response.status}): ${errText.slice(0, 200)}`);
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    const isBinary = contentType.includes('spreadsheet') ||
+                     contentType.includes('octet-stream') ||
+                     contentType.includes('excel');
+
+    if (isBinary) {
+      // Response is raw XLSX binary
+      const blob = await response.blob();
+      lastXlsxBlob = blob;
+      downloadBlob(blob, 'compliance_report.xlsx');
+ 	await generateCorrectedFromCompliance(blob);
+
+
+      // Parse with SheetJS for UI display
+      try {
+        const rows = await parseXlsxBlob(blob);
+        hideLoading(true);
+        renderFromRows(rows);
+      } catch (parseErr) {
+        hideLoading(true);
+        showSuccessOnly();
+      }
+    } else {
+      // JSON response — might be n8n array envelope
+      const raw = await response.json();
+      const envelope = Array.isArray(raw) ? raw : [raw];
+
+      // Check for embedded binary (base64 xlsx)
+      const firstItem = envelope[0] || {};
+      const b64 = firstItem?.binary?.data?.data || firstItem?.binary?.data0?.data;
+      if (b64) {
+        const byteChars = atob(b64);
+        const byteArr = new Uint8Array(byteChars.length);
+        for (let i = 0; i < byteChars.length; i++) byteArr[i] = byteChars.charCodeAt(i);
+        const blob = new Blob([byteArr], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        lastXlsxBlob = blob;
+        downloadBlob(blob, 'compliance_report.xlsx');
+
+        try {
+          const rows = await parseXlsxBlob(blob);
+          hideLoading(true);
+          renderFromRows(rows);
+        } catch (parseErr) {
+          hideLoading(true);
+          showSuccessOnly();
+        }
+      } else {
+        // Plain JSON items
+        const items = envelope.map(e => e.json || e);
+        hideLoading(true);
+        renderFromRows(items);
+      }
+    }
+
+    setStatus('Done — check results below');
+  } catch (err) {
+    hideLoading(false);
+    showError(err.message);
+    setStatus('Error');
+  } finally {
+    document.getElementById('submitBtn').disabled = false;
+  }
+}
+
+/* ── RENDER FROM XLSX ROWS ────────────────────── */
+function renderFromRows(rows) {
+  if (!rows || rows.length === 0) { showSuccessOnly(); return; }
+
+  // Detect columns — look for compliance metadata columns we appended
+  const cols = Object.keys(rows[0]);
+  const compliantCol = cols.find(c => c === '_Compliant') || cols.find(c => /compliant/i.test(c));
+  const violationsCol = cols.find(c => c === '_Violations') || cols.find(c => /violation/i.test(c));
+  const confidenceCol = cols.find(c => c === '_Confidence') || cols.find(c => /confidence/i.test(c));
+  const methodCol = cols.find(c => c === '_Method') || cols.find(c => /method/i.test(c));
+  const origCol = cols.find(c => c === '_Original Name') || cols.find(c => /original/i.test(c));
+
+  // Find the name column (first column that isn't a metadata column)
+  const metaCols = new Set([compliantCol, violationsCol, confidenceCol, methodCol, origCol].filter(Boolean));
+  const nameCol = cols.find(c => !metaCols.has(c) && !/^_/.test(c)) || cols[0];
+
+  // Build results
+  const results = rows.map((row, i) => {
+    const original = row[origCol] || '';
+    const corrected = row[nameCol] || '';
+    const isCompliant = String(row[compliantCol] || '').toUpperCase() === 'YES';
+    const violations = row[violationsCol] || '';
+    const confidence = row[confidenceCol] || 'High';
+    const method = row[methodCol] || 'pass';
+
+    return { id: i + 1, original, corrected, isCompliant, violations, confidence, method };
+  });
+
+  // Stats
+  const total = results.length;
+  const passing = results.filter(r => r.isCompliant).length;
+  const failing = total - passing;
+  const rate = total > 0 ? (passing / total) * 100 : 0;
+
+  // Method counts
+  const methods = { regex: 0, ai: 0, 'regex+ai': 0, pass: 0 };
+  results.forEach(r => {
+    const m = r.method.toLowerCase();
+    if (methods.hasOwnProperty(m)) methods[m]++;
+    else methods.pass++;
+  });
+
+  // Download bar
+  document.getElementById('downloadBarWrap').innerHTML = lastXlsxBlob
+    ? `<div class="download-bar">
+        <span>✓</span>
+        <span><strong>compliance_report.xlsx</strong> downloaded</span>
+        <button class="dl-btn" onclick="reDownload()">↓ Download Again</button>
+       </div>`
+    : '';
+
+  // Summary strip
+  document.getElementById('summaryStrip').innerHTML = `
+    <div class="stat-card stat-accent">
+      <div class="stat-num">${rate.toFixed(1)}%</div>
+      <div class="stat-label">Compliance Rate</div>
+    </div>
+    <div class="stat-card stat-neutral">
+      <div class="stat-num">${total}</div>
+      <div class="stat-label">Total Checked</div>
+    </div>
+    <div class="stat-card stat-pass">
+      <div class="stat-num">${passing}</div>
+      <div class="stat-label">Compliant</div>
+    </div>
+    <div class="stat-card stat-fail">
+      <div class="stat-num">${failing}</div>
+      <div class="stat-label">Non-Compliant</div>
+    </div>`;
+
+  // Meter
+  const r2 = 48, circ = 2 * Math.PI * r2;
+  const dash = (rate / 100) * circ;
+  const mColor = rate >= 80 ? 'var(--pass)' : rate >= 50 ? '#E67E22' : 'var(--fail)';
+  document.getElementById('meterCard').innerHTML = `
+    <div class="meter-wrap">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle cx="65" cy="65" r="${r2}" fill="none" stroke="var(--border)" stroke-width="8"/>
+        <circle cx="65" cy="65" r="${r2}" fill="none" stroke="${mColor}" stroke-width="8"
+          stroke-linecap="round"
+          stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}"
+          transform="rotate(-90 65 65)"
+          style="transition: stroke-dasharray 1s cubic-bezier(0.16,1,0.3,1)"/>
+      </svg>
+      <div class="meter-text">
+        <div class="meter-pct" style="color:${mColor}">${rate.toFixed(0)}%</div>
+        <div class="meter-sub">Pass Rate</div>
+      </div>
+    </div>
+    <div class="method-grid">
+      <div class="method-item m-regex">
+        <div class="method-val">${methods.regex}</div>
+        <div class="method-lbl">Regex</div>
+      </div>
+      <div class="method-item m-ai">
+        <div class="method-val">${methods.ai}</div>
+        <div class="method-lbl">AI</div>
+      </div>
+      <div class="method-item m-both">
+        <div class="method-val">${methods['regex+ai']}</div>
+        <div class="method-lbl">Regex+AI</div>
+      </div>
+      <div class="method-item m-pass">
+        <div class="method-val">${methods.pass}</div>
+        <div class="method-lbl">Clean Pass</div>
+      </div>
+    </div>`;
+
+  // Table
+  document.getElementById('resultCount').textContent = `${total} names`;
+  document.getElementById('resultsBody').innerHTML = results.map(row => {
+    const mBadge = row.method === 'regex+ai' ? 'b-both' : row.method === 'regex' ? 'b-regex' : row.method === 'ai' ? 'b-ai' : 'b-muted';
+    return `<tr>
+      <td class="col-id">${row.id}</td>
+      <td><span class="col-orig">${esc(row.original)}</span></td>
+      <td>${row.isCompliant
+        ? `<span class="col-fix same">—</span>`
+        : `<span class="col-fix changed">${esc(row.corrected)}</span>`}
+      </td>
+      <td><span class="badge ${row.isCompliant ? 'b-pass' : 'b-fail'}">${row.isCompliant ? 'PASS' : 'FAIL'}</span></td>
+      <td>${row.violations ? `<div class="viol-text">${esc(row.violations)}</div>` : `<span style="color:var(--light)">—</span>`}</td>
+      <td><span class="badge b-muted">${esc(row.confidence)}</span></td>
+      <td><span class="badge ${mBadge}">${esc(row.method)}</span></td>
+    </tr>`;
+  }).join('');
+
+  // Show
+  const res = document.getElementById('results');
+  res.classList.add('show');
+  setTimeout(() => res.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+/* ── SUCCESS ONLY (no parseable data) ─────────── */
+function showSuccessOnly() {
+  document.getElementById('downloadBarWrap').innerHTML = `
+    <div class="download-bar">
+      <span>✓</span>
+      <span><strong>compliance_report.xlsx</strong> downloaded successfully</span>
+      <button class="dl-btn" onclick="reDownload()">↓ Download Again</button>
+    </div>`;
+  document.getElementById('summaryStrip').innerHTML = `
+    <div class="stat-card" style="grid-column:1/-1; padding:40px;">
+      <div style="font-size:40px;margin-bottom:12px;">✅</div>
+      <div class="stat-num stat-accent" style="font-size:24px;color:var(--pass)">Report Downloaded</div>
+      <div class="stat-label" style="margin-top:10px">Open compliance_report.xlsx to view detailed results</div>
+    </div>`;
+  document.getElementById('meterCard').innerHTML = '';
+  document.getElementById('resultsBody').innerHTML = '';
+  document.getElementById('resultCount').textContent = '';
+
+  const res = document.getElementById('results');
+  res.classList.add('show');
+  setTimeout(() => res.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+/* ── INIT ─────────────────────────────────────── */
+setMode('quick');
+</script>
+</body>
+</html>

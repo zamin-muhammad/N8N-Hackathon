@@ -1,0 +1,16 @@
+Target_Entity,Industry,Deal_Stage,Est_Valuation_M,Notes
+salesforce.com inc,SaaS,Due Diligence,250000,Lowercase input
+ORACLE CORPORATION,SaaS,Initial Contact,300000,All Caps + Unabbreviated Suffix
+instagram,Social Media,Closed,0,Informal Name (Subsidiary check)
+Uber Technologies,Logistics,Negotiation,85000,Missing Suffix (Inc.)
+The Goldman Sachs Group,Finance,On Hold,120000,Perfectly Formatted
+airbnb.com,Hospitality,Discovery,75000,Domain Name as Company Name
+aws,Cloud Computing,Closed,0,Acronym (Should be Amazon)
+Procter and Gamble,Consumer Goods,Outreach,350000,'And' instead of '&'
+NVIDIA corp,Hardware,Due Diligence,2000000,Missing period in suffix
+Snowflake Inc  ,Data,Negotiation,45000,Trailing whitespace issue
+accenture plc,Consulting,Initial Contact,180000,Lowercase + Legal Suffix check
+General Electric Company,Conglomerate,Discovery,110000,Verbose Suffix (Company -> Co.)
+zoom video communications,Telecom,Outreach,20000,Lowercase + Missing Suffix
+stripe,Fintech,On Hold,55000,Lowercase + No Suffix
+Costco Wholesale,Retail,Negotiation,250000,Missing Suffix (Corp.)

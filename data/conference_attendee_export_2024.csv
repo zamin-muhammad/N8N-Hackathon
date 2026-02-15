@@ -1,0 +1,16 @@
+Registrant_ID,Organization_Name,Job_Title,Ticket_Type,Source
+CONF-001,whatsapp,Product Manager,VIP,Mobile App
+CONF-002,Adobe Systems Incorporated,Designer,Standard,Web Form
+CONF-003,IBM,CTO,Speaker,Direct Invite
+CONF-004,ibm,Developer,Student,Web Form
+CONF-005,Spotify AB,Audio Engineer,Standard,Partner Link
+CONF-006,Palantir Technologies,Data Scientist,VIP,Referral
+CONF-007,mckinsey & company,Consultant,Standard,Web Form
+CONF-008,Shopify,E-commerce Lead,Standard,Newsletter
+CONF-009,"Cisco Systems, Inc.",Network Eng,Standard,Corporate
+CONF-010,intel corporation,Chip Designer,Speaker,Direct Invite
+CONF-011,YouTube,Content Creator,Influencer,Social Media
+CONF-012,Red Hat,DevOps Lead,Standard,Web Form
+CONF-013,Sony Group,Executive,VIP,Corporate
+CONF-014,dell technologies,SysAdmin,Standard,Web Form
+CONF-015,SAP SE,Solution Architect,Standard,Partner Link
